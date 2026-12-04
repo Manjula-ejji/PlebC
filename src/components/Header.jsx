@@ -10,20 +10,15 @@ export default function Header() {
   const isHome = location.pathname === '/';
   const isTorus = location.pathname === '/torus' || location.pathname === '/torus.html';
   const isBlog = location.pathname.startsWith('/blog') || location.pathname.startsWith('/post');
+  const isContact = location.pathname === '/contact';
 
   const closeMenu = () => setMenuOpen(false);
-
-  const handleContact = (e) => {
-    e.preventDefault();
-    closeMenu();
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <header>
       <div className="wrap">
         <Link to="/" onClick={closeMenu} aria-label="PlebC Home">
-          <img src="/ref-assets/ref-1.webp" alt="PlebC" />
+          <img src="/assets/logo.webp" alt="PlebC" />
         </Link>
 
         <button
@@ -48,9 +43,14 @@ export default function Header() {
           <a href={CAREERS_URL} target="_blank" rel="noopener noreferrer">
             Careers
           </a>
-          <a className="contact" href="#contact" onClick={handleContact}>
+          <Link
+            className="contact"
+            to="/contact"
+            onClick={closeMenu}
+            aria-current={isContact ? 'page' : undefined}
+          >
             Contact Us ↗
-          </a>
+          </Link>
         </nav>
       </div>
       <div className="bar" />

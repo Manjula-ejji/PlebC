@@ -7,7 +7,30 @@ export default function TorusPage() {
 
   return (
     <main>
-      <section className="dark hero">
+      <section className="dark hero lively">
+        <div className="fx" aria-hidden="true">
+          <i className="orb a" />
+          <i className="orb b" />
+          <i className="orb c" />
+          <i className="gridlines" />
+          <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+            <path style={{ opacity: 0.12 }} d="M-100 380 C 250 250, 600 600, 950 400 S 1450 230, 1800 390" />
+            <path style={{ opacity: 0.19 }} d="M-100 406 C 250 270, 600 614, 950 422 S 1450 248, 1800 414" />
+            <path style={{ opacity: 0.26 }} d="M-100 432 C 250 290, 600 628, 950 444 S 1450 266, 1800 438" />
+            <path style={{ opacity: 0.33 }} d="M-100 458 C 250 310, 600 642, 950 466 S 1450 284, 1800 462" />
+            <path style={{ opacity: 0.12 }} d="M-100 484 C 250 330, 600 656, 950 488 S 1450 302, 1800 486" />
+            <path style={{ opacity: 0.19 }} d="M-100 510 C 250 350, 600 670, 950 510 S 1450 320, 1800 510" />
+            <path style={{ opacity: 0.26 }} d="M-100 536 C 250 370, 600 684, 950 532 S 1450 338, 1800 534" />
+            <path style={{ opacity: 0.33 }} d="M-100 562 C 250 390, 600 698, 950 554 S 1450 356, 1800 558" />
+            <path style={{ opacity: 0.12 }} d="M-100 588 C 250 410, 600 712, 950 576 S 1450 374, 1800 582" />
+            <path style={{ opacity: 0.19 }} d="M-100 614 C 250 430, 600 726, 950 598 S 1450 392, 1800 606" />
+            <path style={{ opacity: 0.26 }} d="M-100 640 C 250 450, 600 740, 950 620 S 1450 410, 1800 630" />
+            <path style={{ opacity: 0.33 }} d="M-100 666 C 250 470, 600 754, 950 642 S 1450 428, 1800 654" />
+            <path style={{ opacity: 0.12 }} d="M-100 692 C 250 490, 600 768, 950 664 S 1450 446, 1800 678" />
+            <path style={{ opacity: 0.19 }} d="M-100 718 C 250 510, 600 782, 950 686 S 1450 464, 1800 702" />
+          </svg>
+        </div>
+
         <div className="wrap split">
           <div className="rv">
             <p className="eyebrow">Tele-operated robotic ultrasound system</p>
@@ -28,7 +51,7 @@ export default function TorusPage() {
             <span className="ring" />
             <img
               className="hover"
-              src="/torus-assets/torus-2.webp"
+              src="/assets/torus-hero.webp"
               alt="TORUS tele-operated robotic ultrasound system"
             />
           </div>
@@ -54,18 +77,37 @@ export default function TorusPage() {
             rel="noopener noreferrer"
           >
             <img
-              src="/torus-assets/torus-3.webp"
+              src="/assets/video-still.webp"
               alt="Radiologist station and patient station during an abdominal scan"
             />
             <span>▶ Watch on YouTube</span>
           </a>
-          <div className="flow rv">
+          <div className="flow talk rv">
             <div className="card">
               <h3>Doctor station</h3>
               <p>The radiologist scans with familiar hand motions.</p>
             </div>
-            <div className="link">
-              <b>Real-time link</b>
+            <div
+              className="comm"
+              role="img"
+              aria-label="Real-time link: probe movements travel to the patient station and live images travel back"
+            >
+              <small>Probe movements</small>
+              <div className="lane go">
+                <i />
+                <i />
+                <i />
+              </div>
+              <b>
+                <em />
+                Real-time link
+              </b>
+              <div className="lane back">
+                <i />
+                <i />
+                <i />
+              </div>
+              <small>Live images</small>
             </div>
             <div className="card">
               <h3>Patient station</h3>
@@ -107,7 +149,7 @@ export default function TorusPage() {
           <div className="panel" id="doc" role="tabpanel" hidden={activeTab !== 'doc'}>
             <div>
               <img
-                src="/torus-assets/torus-4.webp"
+                src="/assets/doctor.webp"
                 alt="Radiologist station in use"
                 className="shot"
               />
@@ -150,7 +192,7 @@ export default function TorusPage() {
           <div className="panel" id="pat" role="tabpanel" hidden={activeTab !== 'pat'}>
             <div>
               <img
-                src="/torus-assets/torus-5.webp"
+                src="/assets/patient.webp"
                 alt="Patient station in use"
                 className="shot"
               />
@@ -194,7 +236,7 @@ export default function TorusPage() {
           </div>
 
           <div className="card proof patent rv">
-            <img src="/torus-assets/torus-6.webp" alt="Patent granted" />
+            <img src="/assets/seal-patent.webp" alt="Patent granted" />
             <div>
               <h3>Patented technology</h3>
               <p>
@@ -220,31 +262,31 @@ export default function TorusPage() {
           </div>
           <div className="grid">
             <article className="card tile rv" style={{ '--d': '0.0s' }}>
-              <img src="/torus-assets/torus-7.webp" alt="Interventional radiology" loading="lazy" />
+              <img src="/assets/interventional.webp" alt="Interventional radiology" loading="lazy" />
               <h3>Interventional radiology</h3>
             </article>
             <article className="card tile rv" style={{ '--d': '0.12s' }}>
               <img
-                src="/torus-assets/torus-8.webp"
+                src="/assets/monitoring.webp"
                 alt="Remote patient monitoring and assessment"
                 loading="lazy"
               />
               <h3>Remote patient monitoring and assessment</h3>
             </article>
             <article className="card tile rv" style={{ '--d': '0.24s' }}>
-              <img src="/torus-assets/torus-9.webp" alt="Tele-rehabilitation" loading="lazy" />
+              <img src="/assets/rehab.webp" alt="Tele-rehabilitation" loading="lazy" />
               <h3>Tele-rehabilitation</h3>
             </article>
             <article className="card tile rv" style={{ '--d': '0.0s' }}>
-              <img src="/torus-assets/torus-10.webp" alt="Training and simulation" loading="lazy" />
+              <img src="/assets/training.webp" alt="Training and simulation" loading="lazy" />
               <h3>Training and simulation</h3>
             </article>
             <article className="card tile rv" style={{ '--d': '0.12s' }}>
-              <img src="/torus-assets/torus-11.webp" alt="Biopsy procedures" loading="lazy" />
+              <img src="/assets/biopsy.webp" alt="Biopsy procedures" loading="lazy" />
               <h3>Biopsy procedures</h3>
             </article>
             <article className="card tile rv" style={{ '--d': '0.24s' }}>
-              <img src="/torus-assets/torus-12.webp" alt="Tele-examination" loading="lazy" />
+              <img src="/assets/teleexam.webp" alt="Tele-examination" loading="lazy" />
               <h3>Tele-examination</h3>
             </article>
           </div>

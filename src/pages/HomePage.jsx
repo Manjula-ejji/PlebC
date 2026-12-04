@@ -7,60 +7,74 @@ const JOURNEY_STEPS = [
     date: 'Jan 2022',
     title: 'The problem, validated',
     desc: 'We confirmed the access gap and designed our solution.',
-    img: '/ref-assets/ref-9.webp',
+    img: '/assets/validated.webp',
   },
   {
     date: 'Sep 2022',
     title: 'First human validation',
     desc: 'Probe movements validated with a human volunteer.',
-    img: '/ref-assets/ref-10.webp',
+    img: '/assets/validation.webp',
   },
   {
     date: 'Sep 2023',
     title: 'Minimum usable prototype',
     desc: 'A gantry with a three-link robotic arm.',
-    img: '/ref-assets/ref-11.webp',
+    img: '/assets/prototype.webp',
   },
   {
     date: 'Dec 2023',
     title: 'First remote operation',
     desc: 'The system was operated remotely from Aruna Diagnostics.',
-    img: '/ref-assets/ref-12.webp',
+    img: '/assets/first-remote.webp',
   },
   {
     date: 'Feb 2024',
     title: 'Top 5 at BioAsia 2024',
     desc: 'Recognised among the top five startups. Later, in Dec 2024, a Top 5 HealthTech Startup at the Healthcare Summit.',
-    img: '/ref-assets/ref-13.webp',
+    img: '/assets/bioasia.webp',
   },
   {
     date: 'Sep – Oct 2025',
     title: 'Partners come on board',
     desc: 'MOU with Xe Radiology Canada Ltd and a Letter of Intent from Ankura Hospitals.',
-    img: '/ref-assets/ref-14.webp',
+    img: '/assets/partners-join.webp',
     fit: true,
   },
   {
     date: 'Oct 2025',
     title: 'Patent granted',
     desc: 'Indian Patent No. 572674, “An Ultrasound Imaging System”.',
-    img: '/ref-assets/ref-15.webp',
+    img: '/assets/seal-patent.webp',
     fit: true,
   },
   {
     date: 'Nov 2025',
     title: 'CDSCO test licence',
     desc: 'Licence in Form MD-13 granted for our device.',
-    img: '/ref-assets/ref-16.webp',
+    img: '/assets/md13-badge.webp',
     fit: true,
   },
   {
     date: 'Jul 2026',
     title: 'Long-distance remote testing',
     desc: 'Radiologists at AIIMS Bhopal scanned through TORUS located at IITI Drishti CPS Foundation, IIT Indore.',
-    img: '/ref-assets/ref-17.webp',
+    img: '/assets/remote-test.webp',
     now: true,
   },
+];
+
+const PARTNERS = [
+  { src: '/assets/logo-p5.webp', alt: 'BIRAC', w: 114, h: 90 },
+  { src: '/assets/logo-p1.webp', alt: 'IITI Drishti CPS Foundation', w: 114, h: 90 },
+  { src: '/assets/logo-p3.webp', alt: 'Atal Incubation Centre, Banasthali Vidyapith', w: 164, h: 42 },
+  { src: '/assets/logo-p2.webp', alt: 'SRiX', w: 164, h: 44 },
+  { src: '/assets/logo-p4.webp', alt: 'University of Hyderabad ASPIRE', w: 164, h: 59 },
+  { src: '/assets/logo-p6.webp', alt: 'AIIMS', w: 78, h: 90 },
+  { src: '/assets/logo-p8.webp', alt: 'IKP', w: 90, h: 90 },
+  { src: '/assets/logo-p10.webp', alt: 'Atal Incubation Centre, CCMB', w: 164, h: 52 },
+  { src: '/assets/logo-p7.webp', alt: 'IIT Hyderabad', w: 164, h: 43 },
+  { src: '/assets/logo-p9.webp', alt: 'FORGE', w: 164, h: 67 },
+  { src: '/assets/logo-p11.webp', alt: 'MSME', w: 164, h: 59 },
 ];
 
 export default function HomePage() {
@@ -68,10 +82,8 @@ export default function HomePage() {
 
   return (
     <main>
-      {/* 1. Hero Opener */}
       <HeroOpener />
 
-      {/* 2. What we are solving */}
       <section>
         <div className="wrap">
           <div className="head rv">
@@ -113,7 +125,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Our answer */}
       <section style={{ background: 'var(--lilac)' }}>
         <div className="wrap split">
           <div className="rv">
@@ -133,14 +144,13 @@ export default function HomePage() {
             </div>
           </div>
           <img
-            src="/ref-assets/ref-6.webp"
+            src="/assets/doctor.webp"
             alt="Radiologist operating TORUS from the radiologist station"
             className="shot rv"
           />
         </div>
       </section>
 
-      {/* 4. What we have today */}
       <section>
         <div className="wrap">
           <div className="head rv">
@@ -158,7 +168,7 @@ export default function HomePage() {
           >
             <article className="card rv" style={{ '--d': '0.0s' }}>
               <div className="proof">
-                <img src="/ref-assets/ref-7.webp" alt="Patent granted" />
+                <img src="/assets/seal-patent.webp" alt="Patent granted" />
                 <div>
                   <h3>Patent granted</h3>
                   <p>
@@ -171,7 +181,7 @@ export default function HomePage() {
             </article>
             <article className="card rv" style={{ '--d': '0.12s' }}>
               <div className="proof">
-                <img src="/ref-assets/ref-8.webp" alt="CDSCO MD-13" />
+                <img src="/assets/seal-md13.webp" alt="CDSCO MD-13" />
                 <div>
                   <h3>Test licence received</h3>
                   <p>
@@ -187,7 +197,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Our path */}
       <section id="journey" style={{ paddingTop: '20px' }}>
         <div className="wrap">
           <div className="head rv">
@@ -199,10 +208,7 @@ export default function HomePage() {
           <div className="line">
             <i />
             {JOURNEY_STEPS.map((step, idx) => (
-              <div
-                key={idx}
-                className={`step${step.now ? ' now' : ''}`}
-              >
+              <div key={idx} className={`step${step.now ? ' now' : ''}`}>
                 <div className="card rv">
                   <div>
                     <span className="pill">{step.date}</span>
@@ -222,7 +228,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Support and collaborations */}
       <section>
         <div className="wrap">
           <div className="head rv">
@@ -231,12 +236,13 @@ export default function HomePage() {
               Built with <em>good company.</em>
             </h2>
           </div>
-          <div className="logos rv">
-            <img
-              src="/ref-assets/ref-18.webp"
-              alt="Logos of supporting institutions and incubators"
-            />
-          </div>
+          <ul className="partners rv">
+            {PARTNERS.map((p, idx) => (
+              <li key={idx}>
+                <img src={p.src} alt={p.alt} width={p.w} height={p.h} />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </main>

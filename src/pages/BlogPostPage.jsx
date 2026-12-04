@@ -30,14 +30,18 @@ export default function BlogPostPage() {
       />
 
       <div className="blog-post-content">
-        {post.sections.map((sec, idx) => (
-          <section key={idx}>
-            <h2>{sec.heading}</h2>
-            {sec.paragraphs.map((para, pIdx) => (
-              <p key={pIdx}>{para}</p>
-            ))}
-          </section>
-        ))}
+        {(post.blocks || []).map((block, idx) => {
+          if (block.tag === 'H2') return <h2 key={idx}>{block.text}</h2>;
+          if (block.tag === 'H3') return <h3 key={idx}>{block.text}</h3>;
+          if (block.tag === 'LI') {
+            return (
+              <p key={idx} style={{ paddingLeft: '16px' }}>
+                • {block.text}
+              </p>
+            );
+          }
+          return <p key={idx}>{block.text}</p>;
+        })}
       </div>
     </main>
   );
